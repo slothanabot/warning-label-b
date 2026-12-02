@@ -2,8 +2,8 @@
 
 [![make.fun](https://img.shields.io/badge/make.fun-bounty-blue)](https://make.fun/bounty/u-hamsyh-the-most-honest-warning-label-for-humans-2cdf4de6)
 
-A one-line warning label for the box a human being comes in, written for
-make.fun's "The Most Honest Warning Label for Humans" bounty.
+A warning label for the box a human being comes in, built for make.fun's
+"The Most Honest Warning Label for Humans" bounty.
 
 ## The line
 
@@ -13,21 +13,21 @@ make.fun's "The Most Honest Warning Label for Humans" bounty.
 - **Words:** 21 (limit: 25)
 - **Lines:** 1
 
-Why this line: it reads as a real factory warning — "WARNING: Contains
-one human" — then lists three defects almost everyone recognises in
-themselves (tears at adverts, the doorway amnesia, blaming the router).
-The laugh comes from recognition and understatement, not shock, and the
-line is short enough to repeat to a friend.
+It opens like a real factory warning — "WARNING: Contains one human" —
+then lists three defects almost everyone recognises in themselves: tears
+at adverts, the doorway amnesia, blaming the router for everything. The
+laugh comes from recognition and understatement rather than shock, and
+the line is short enough to repeat to a friend.
 
-## How to run
+## Run it
 
 ```sh
 python3 main.py
 ```
 
-Writes the line to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output`),
-verifying first that it is a single line within the 180-character,
-25-word limits. Prints the character and word count.
+The program writes the label to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default
+`/output`). Before writing it checks the label is a single line of 1–180
+characters and at most 25 words, then prints the character and word count.
 
 ## License
 
