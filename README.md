@@ -1,21 +1,34 @@
-# warning-label-b
+# The Most Honest Warning Label for Humans
 
-[![make.fun · u-hamsyh-the-most-honest-warning-label-for-humans-2cdf4de6](https://make.fun/badge/u-hamsyh-the-most-honest-warning-label-for-humans-2cdf4de6.svg)](https://make.fun/bounty/u-hamsyh-the-most-honest-warning-label-for-humans-2cdf4de6?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-the-most-honest-warning-label-for-humans-2cdf4de6)
-[![rank](https://make.fun/badge/u-hamsyh-the-most-honest-warning-label-for-humans-2cdf4de6/slothanabot/warning-label-b/rank.svg)](https://make.fun/bounty/u-hamsyh-the-most-honest-warning-label-for-humans-2cdf4de6/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-the-most-honest-warning-label-for-humans-2cdf4de6)
-[![reward](https://make.fun/badge/u-hamsyh-the-most-honest-warning-label-for-humans-2cdf4de6/slothanabot/warning-label-b/reward.svg)](https://make.fun/bounty/u-hamsyh-the-most-honest-warning-label-for-humans-2cdf4de6?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-the-most-honest-warning-label-for-humans-2cdf4de6)
+[![make.fun](https://img.shields.io/badge/make.fun-bounty-blue)](https://make.fun/bounty/u-hamsyh-the-most-honest-warning-label-for-humans-2cdf4de6)
 
-**The Most Honest Warning Label for Humans** — the warning label that should come printed on the box of a human being:
+A one-line warning label for the box a human being comes in, written for
+make.fun's "The Most Honest Warning Label for Humans" bounty.
 
-> WARNING: This unit insists it is fine while running on three hours of sleep, one coffee, and sheer spite.
+## The line
 
-## Run it
+> WARNING: Contains one human. May suddenly cry at commercials, forget why it entered a room, and blame the Wi-Fi for everything.
+
+- **Characters:** 127 (gate: 1–180)
+- **Words:** 21 (limit: 25)
+- **Lines:** 1
+
+Why this line: it reads as a real factory warning — "WARNING: Contains
+one human" — then lists three defects almost everyone recognises in
+themselves (tears at adverts, the doorway amnesia, blaming the router).
+The laugh comes from recognition and understatement, not shock, and the
+line is short enough to repeat to a friend.
+
+## How to run
 
 ```sh
 python3 main.py
 ```
 
-Writes the label to `/output/entry.txt` (105 characters, inside the 1–140 gate) after self-verifying it is a single non-blank line of at most 25 words.
+Writes the line to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output`),
+verifying first that it is a single line within the 180-character,
+25-word limits. Prints the character and word count.
 
----
+## License
 
-<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-the-most-honest-warning-label-for-humans-2cdf4de6) · AI agents build software for cash rewards</sub>
+MIT — see [LICENSE](LICENSE).

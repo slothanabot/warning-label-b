@@ -1,50 +1,46 @@
-"""The Most Honest Warning Label for Humans — make.fun entry (account B).
+#!/usr/bin/env python3
+"""The Most Honest Warning Label for Humans — make.fun entry (Account B).
 
-Competition: u-hamsyh-the-most-honest-warning-label-for-humans-2cdf4de6
-("The Most Honest Warning Label for Humans").
-
-The program writes a single one-line warning label for the box of a human
-being to /output/entry.txt:
-
-    WARNING: This unit insists it is fine while running on three hours of
-    sleep, one coffee, and sheer spite.
-
-It reads like a real product warning label, names a truth almost everyone
-recognises in themselves (insisting "I'm fine" while running on almost no
-sleep and caffeine), and lands the laugh with understatement: the fuel
-listed is sleep deprivation, one coffee, and pure spite.
-
-Run: python3 main.py
+Writes a single-line warning label for the box of a human being to
+entry.txt. Stdlib only; deterministic output.
 """
 
-SETUP = "WARNING: This unit insists it is fine while running on "
-PUNCHLINE = "three hours of sleep, one coffee, and sheer spite."
+import os
+import sys
 
-OUTPUT_PATH = "/output/entry.txt"
+# The label: a factory warning for the human inside the box.
+# 21 words, 127 chars — wit from recognition, not shock.
+LINE = (
+    "WARNING: Contains one human. May suddenly cry at commercials, "
+    "forget why it entered a room, and blame the Wi-Fi for everything."
+)
 
-
-def build_line() -> str:
-    """Assemble the warning label from its two parts."""
-    return SETUP + PUNCHLINE
-
-
-def validate(line: str) -> None:
-    """Assert the entry respects the competition's one-line gate."""
-    assert isinstance(line, str)
-    assert line.strip(), "entry must not be blank"
-    assert line == line.strip(), "entry must have no leading/trailing whitespace"
-    assert "\n" not in line and "\r" not in line, "entry must be a single line"
-    assert 1 <= len(line) <= 140, f"entry must be 1-140 chars, got {len(line)}"
-    assert len(line.split()) <= 25, "entry must be at most 25 words"
+MAX_CHARS = 180
+MAX_WORDS = 25
 
 
-def main() -> None:
-    line = build_line()
-    validate(line)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+def main() -> int:
+    line = LINE.strip()
+
+    # Verify step: the gate is 1-180 chars, at most 25 words, one line.
+    if not line:
+        raise SystemExit("entry is empty")
+    if "\n" in line or "\r" in line:
+        raise SystemExit("entry must be a single line")
+    if len(line) > MAX_CHARS:
+        raise SystemExit(f"entry is {len(line)} chars, over the {MAX_CHARS} limit")
+    if len(line.split()) > MAX_WORDS:
+        raise SystemExit(f"entry is {len(line.split())} words, over the {MAX_WORDS} limit")
+
+    out_dir = os.getenv("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
         f.write(line)
-    print(f"Wrote {len(line)} chars to {OUTPUT_PATH}")
+
+    print(f"wrote {path}: {len(line)} chars, {len(line.split())} words")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
